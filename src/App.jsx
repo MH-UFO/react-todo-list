@@ -6,7 +6,7 @@ import "./App.css"
 function App() {
     const [todoList, setTodoList] = useState([])
 
-    function formSubmit(event , todo) {
+    function formSubmit(event, todo) {
         event.preventDefault()
         setTodoList(prevValue => {
             return (
@@ -17,7 +17,7 @@ function App() {
             )
         })
     }
-    
+
     function deleteTodo(id) {
         setTodoList(prevValue => {
             return (
@@ -27,16 +27,23 @@ function App() {
     }
 
     return (
-        <div className="notepad dark">
-            <h1>Todo List</h1>
-            <Form onSubmit={formSubmit}/>
-            <ul>
-                {todoList.map((todo) => {
-                    return (
-                        <NewTodo onClick={deleteTodo} key={todo.key} todo={todo.todo} id={todo.key} />
-                    )
-                })}
-            </ul>
+        <div className="app-container">
+            <div className="notepad dark">
+                <h1>Todo List</h1>
+                <Form onSubmit={formSubmit} />
+                <ul>
+                    {todoList.map((todo) => {
+                        return (
+                            <NewTodo onClick={deleteTodo} key={todo.key} todo={todo.todo} id={todo.key} />
+                        )
+                    })}
+                </ul>
+            </div>
+            <footer className="footer">
+                <p>
+                    Mohammad.km
+                </p>
+            </footer>
         </div>
     )
 }

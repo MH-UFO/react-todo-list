@@ -1,5 +1,12 @@
 body {
     background-color: #121212;
+    margin: 0;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 .notepad {
@@ -7,13 +14,15 @@ body {
     border: 1px solid #333;
     border-radius: 5px;
     box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.5);
-    width: 500px;
+    max-width: 500px;
+    width: 95%;
     margin: 50px auto;
     padding: 20px;
     font-family: 'Caveat', cursive;
     font-size: 22px;
     background-image: repeating-linear-gradient(to bottom, #333 0px, #333 1px, #1e1e1e 1px, #1e1e1e 30px);
     color: #fff;
+    flex-grow: 1;
 }
 
 h1 {
@@ -23,6 +32,77 @@ h1 {
     font-family: 'Permanent Marker', cursive;
     font-size: 40px;
 }
+
+.footer {
+    text-align: center;
+    padding: 5px;
+    margin-top: auto;
+    color: #888;
+    font-family: sans-serif;
+    background-color: #1e1e1e;
+    border-top: 1px solid #333;
+}
+
+.footer p {
+    color: #bb86fc;
+    transition: color 0.3s;
+}
+
+.footer a:hover {
+    color: #fff;
+}
+
+/* Responsive Styles */
+
+/* For tablets */
+@media (max-width: 768px) {
+    .notepad {
+        max-width: 90%;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .todo-input {
+        font-size: 20px;
+    }
+
+    .todo-button {
+        font-size: 18px;
+    }
+}
+
+/* For mobile phones */
+@media (max-width: 600px) {
+    .notepad {
+        margin: 20px auto;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .todo-input {
+        font-size: 18px;
+    }
+
+    .todo-button {
+        font-size: 16px;
+    }
+
+    .todo-form {
+        flex-direction: column;
+    }
+
+    .todo-button {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+}
+
+
 
 .todo-form {
     display: flex;
